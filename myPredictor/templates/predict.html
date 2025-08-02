@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 500px;
+    margin: 50px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 5px;
+    font-size: 2.5em;
+}
+
+h2 {
+    text-align: center;
+    color: #34495e;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+.prediction {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e3f7e3;
+    border: 1px solid #b6e0b6;
+    border-radius: 8px;
+    color: #2d572c;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.uploaded-img {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+    </style>
+    <title>Kidney Stone Detector</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="container">
+    <h1>Kidney Stone Detector</h1>
+    <h2>Upload an Image</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <div class="prediction">Prediction: {{ prediction }}</div>
+    {% endif %}
+
+    {% if uploaded_image %}
+        <img src="{{ uploaded_image }}" alt="Uploaded Image" class="uploaded-img">
+    {% endif %}
+</div>
+</body>
+</html>
